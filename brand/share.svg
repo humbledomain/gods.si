@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f5f8fb"/>
+  <!-- hex lattice, faint -->
+  <g fill="none" stroke="#0b6ef5" opacity="0.06" stroke-width="1.5">
+    <polygon points="150,60 210,95 210,165 150,200 90,165 90,95"/>
+    <polygon points="330,60 390,95 390,165 330,200 270,165 270,95"/>
+    <polygon points="240,215 300,250 300,320 240,355 180,320 180,250"/>
+    <polygon points="150,370 210,405 210,475 150,510 90,475 90,405"/>
+    <polygon points="1050,430 1110,465 1110,535 1050,570 990,535 990,465"/>
+    <polygon points="1050,120 1110,155 1110,225 1050,260 990,225 990,155"/>
+    <polygon points="960,275 1020,310 1020,380 960,415 900,380 900,310"/>
+    <polygon points="870,430 930,465 930,535 870,570 810,535 810,465"/>
+  </g>
+  <!-- glow wash -->
+  <circle cx="330" cy="315" r="260" fill="#0b6ef5" opacity="0.05"/>
+  <circle cx="950" cy="140" r="200" fill="#00b4d8" opacity="0.05"/>
+  <!-- the mark, large, inside the 1040x470 safe area -->
+  <g transform="translate(330,315)">
+    <polygon points="0,-165 143,-82.5 143,82.5 0,165 -143,82.5 -143,-82.5" fill="none" stroke="#0b6ef5" stroke-width="11"/>
+    <polygon points="0,-118 102,-59 102,59 0,118 -102,59 -102,-59" fill="none" stroke="#0b6ef5" stroke-width="4" opacity="0.35"/>
+    <circle cx="0" cy="0" r="88" fill="none" stroke="#0b6ef5" stroke-width="4" stroke-dasharray="14 18" opacity="0.6"/>
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#0b6ef5" stroke-width="11"/>
+    <circle cx="0" cy="0" r="14" fill="#0b6ef5"/>
+    <circle cx="0" cy="-88" r="10" fill="#00b4d8"/>
+  </g>
+  <!-- wordmark + descriptor -->
+  <text x="586" y="308" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="140" letter-spacing="-3" fill="#0e1726">Gods</text>
+  <text x="590" y="372" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="1.5" fill="#5b6b80">SPIRITUALITY KNOWLEDGE CONSOLE</text>
+  <rect x="590" y="398" width="430" height="3" fill="#0b6ef5" opacity="0.55"/>
+  <text x="590" y="442" font-family="Courier, monospace" font-size="22" letter-spacing="3" fill="#0b6ef5">380+ SUBJECTS · FOUR REALMS</text>
+</svg>

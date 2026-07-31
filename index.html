@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Gods — spirituality knowledge console</title>
+<meta name="description" content="The spirituality knowledge console — 380+ subjects across gods, religions, myth and mysticism, wired to a Claude-powered knowledge source.">
+<link rel="canonical" href="https://DOMAIN/">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%23f5f8fb'/%3E%3Cpolygon%20points='32,8%2052.8,20%2052.8,44%2032,56%2011.2,44%2011.2,20'%20fill='none'%20stroke='%230b6ef5'%20stroke-width='4'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='10'%20fill='none'%20stroke='%230b6ef5'%20stroke-width='4'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='3'%20fill='%230b6ef5'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f5f8fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gods">
+<meta property="og:title" content="Gods — spirituality knowledge console">
+<meta property="og:description" content="380+ subjects across gods, religions, myth and mysticism — wired to a Claude-powered knowledge source.">
+<meta property="og:url" content="https://DOMAIN/">
+<meta property="og:image" content="https://DOMAIN/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gods — spirituality knowledge console">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gods — spirituality knowledge console">
+<meta name="twitter:description" content="380+ subjects across gods, religions, myth and mysticism — wired to a Claude-powered knowledge source.">
+<meta name="twitter:image" content="https://DOMAIN/assets/og.png">
+<meta name="twitter:image:alt" content="Gods — spirituality knowledge console">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Gods",
+ "description":"The spirituality knowledge console — 380+ subjects wired to a Claude-powered knowledge source.",
+ "url":"https://DOMAIN/","applicationCategory":"EducationalApplication","operatingSystem":"Web"}
+</script>
+
+<style>
+/* ============================================================
+   GODS — spirituality knowledge console
+   Light · high-tech · hex lattice · blue signal
+   ============================================================ */
+
+/* ---------- 1. Tokens ---------- */
+:root{
+  --u:8px; --u2:16px; --u3:24px; --u4:32px; --u6:48px; --u8:64px;
+
+  --header-h: var(--u8);
+  --footer-h: var(--u4);
+  --side-w: clamp(280px, 26vw, 360px);
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  --hair:1px; --stroke:1.5px; --r1:8px;
+
+  --bg:#f5f8fb; --panel:#ffffff; --panel2:#eef3f9;
+  --ink:#0e1726; --dim:#5b6b80;
+  --accent:#0b6ef5; --accent2:#00b4d8;
+  --line:#d7e2ef; --glow:rgba(11,110,245,.14);
+
+  --f-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --t1: clamp(13px, 1.5vh, 15px);
+  --t2: clamp(15px, 1.9vh, 18px);
+  --t3: clamp(19px, 2.4vh, 23px);
+  --t4: clamp(24px, 3vh, 29px);
+
+  --pulseT: 16s;
+}
+
+/* ---------- 2. Shell ---------- */
+*{ box-sizing:border-box; margin:0; padding:0 }
+html,body{ height:100%; overflow:hidden; overscroll-behavior:none }
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--f-ui); font-size:var(--t1); line-height:1.55;
+  -webkit-font-smoothing:antialiased; touch-action:manipulation;
+}
+#app{ position:fixed; inset:0; height:100dvh; height:min(100dvh,100svh);
+  display:grid; grid-template-rows:calc(var(--header-h) + var(--safe-t)) 1fr calc(var(--footer-h) + var(--safe-b)) }
+::selection{ background:var(--accent); color:#fff }
+button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px }
+[hidden]{ display:none !important }
+
+#bg{ position:fixed; inset:0; z-index:0; pointer-events:none }
+
+/* ---------- 3. Header ---------- */
+header.top{ position:relative; z-index:10; display:flex; align-items:center; gap:var(--u3);
+  padding:var(--safe-t) var(--u3) 0; border-bottom:var(--hair) solid var(--line);
+  background:rgba(255,255,255,.72); backdrop-filter:blur(12px) }
+#lockup{ display:flex; align-items:center; gap:var(--u2) }
+#logo{ width:40px; height:40px; color:var(--accent); flex:none;
+  filter:drop-shadow(0 0 6px var(--glow)) }
+#logo g{ transform-box:fill-box; transform-origin:center }
+.g-hex{ animation:spin 42s linear infinite }
+.g-dash{ animation:spinr 18s linear infinite }
+.g-orb{ animation:spin 7s linear infinite }
+.g-core{ animation:corepulse 3.2s ease-in-out infinite }
+@keyframes spin{ to{ transform:rotate(360deg) } }
+@keyframes spinr{ to{ transform:rotate(-360deg) } }
+@keyframes corepulse{ 0%,100%{ transform:scale(1); opacity:.85 } 50%{ transform:scale(1.14); opacity:1 } }
+#lockup:hover .g-hex{ animation-duration:14s }
+#lockup:hover .g-orb{ animation-duration:2.5s }
+#wordmark{ font-size:var(--t3); font-weight:700; letter-spacing:-.02em }
+#tagline{ font-family:var(--f-mono); font-size:11px; letter-spacing:.14em; color:var(--dim);
+  text-transform:uppercase; border-left:var(--hair) solid var(--line); padding-left:var(--u2) }
+header.top .sp{ flex:1 }
+.hbtn{ min-width:44px; min-height:44px; display:grid; place-items:center; color:var(--dim);
+  border:var(--hair) solid transparent; border-radius:var(--r1) }
+.hbtn:hover{ color:var(--accent); border-color:var(--line); background:var(--panel2) }
+#menu-btn{ display:none }
+
+/* realm tabs */
+#realms{ display:flex; gap:2px; background:var(--panel2); border:var(--hair) solid var(--line);
+  border-radius:var(--r1); padding:3px }
+.realm{ padding:7px 16px; border-radius:6px; font-size:13px; font-weight:600; color:var(--dim);
+  min-height:36px; transition:color .15s, background .15s, box-shadow .2s }
+.realm:hover{ color:var(--accent) }
+.realm.active{ background:#fff; color:var(--accent); box-shadow:0 1px 4px rgba(14,23,38,.12) }
+
+/* ---------- 4. Main split ---------- */
+main{ position:relative; z-index:5; display:grid; grid-template-columns:var(--side-w) 1fr; min-height:0 }
+
+/* ---------- 5. Subject browser (left) ---------- */
+#side{ display:flex; flex-direction:column; min-height:0; border-right:var(--hair) solid var(--line);
+  background:rgba(255,255,255,.6); backdrop-filter:blur(8px) }
+#side .tools{ padding:var(--u2); display:flex; gap:var(--u); align-items:center;
+  border-bottom:var(--hair) solid var(--line) }
+#search{ flex:1; background:var(--panel); border:var(--hair) solid var(--line); border-radius:var(--r1);
+  padding:10px var(--u2); font:inherit; font-size:max(16px,var(--t1)); color:var(--ink); min-width:0 }
+#search:focus{ border-color:var(--accent); outline:none; box-shadow:0 0 0 3px var(--glow) }
+#count{ font-family:var(--f-mono); font-size:11px; letter-spacing:.1em; color:var(--dim); white-space:nowrap }
+#groups{ flex:1; overflow-y:auto; overscroll-behavior:contain; padding:var(--u) var(--u2) var(--u3) }
+#groups::-webkit-scrollbar{ width:8px } #groups::-webkit-scrollbar-thumb{ background:var(--line); border-radius:4px }
+#groups details{ margin-top:var(--u) }
+#groups summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:var(--u);
+  font-family:var(--f-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--dim); padding:6px 0; user-select:none }
+#groups summary::-webkit-details-marker{ display:none }
+#groups summary::before{ content:""; width:6px; height:6px; border-right:var(--stroke) solid var(--accent);
+  border-bottom:var(--stroke) solid var(--accent); transform:rotate(-45deg); transition:transform .18s ease }
+#groups details[open] summary::before{ transform:rotate(45deg) }
+#groups summary .n{ margin-left:auto; color:var(--accent); font-weight:600 }
+.subs{ display:flex; flex-wrap:wrap; gap:4px; padding:2px 0 6px }
+.sub{ border:var(--hair) solid var(--line); background:var(--panel); border-radius:6px;
+  padding:4px 10px; font-size:12.5px; color:var(--ink); min-height:28px; line-height:1.4;
+  transition:border-color .15s ease, box-shadow .2s ease, background .15s ease }
+@media (pointer:coarse){ .sub{ min-height:38px; padding:8px 12px; font-size:13px } }
+.sub:hover{ border-color:var(--accent); box-shadow:0 0 0 3px var(--glow) }
+.sub.active{ background:var(--accent); border-color:var(--accent); color:#fff;
+  box-shadow:0 2px 10px rgba(11,110,245,.35) }
+.sub .dot{ display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent2);
+  margin-left:8px; vertical-align:middle }
+#scrim{ position:fixed; inset:0; z-index:39; background:rgba(14,23,38,.3); display:none }
+
+/* ---------- 6. Chat (right) ---------- */
+#chat{ display:flex; flex-direction:column; min-height:0; position:relative }
+#chat-head{ display:flex; align-items:center; gap:var(--u2); padding:var(--u2) var(--u3);
+  border-bottom:var(--hair) solid var(--line); background:rgba(255,255,255,.66); backdrop-filter:blur(10px);
+  position:relative; z-index:3 }
+#chat-head .cmark{ width:26px; height:26px; color:var(--accent); flex:none }
+#chat-head .cmark svg{ width:100%; height:100% }
+#subject-name{ font-size:var(--t2); font-weight:700; letter-spacing:-.01em }
+#subject-cat{ font-family:var(--f-mono); font-size:11px; letter-spacing:.12em; color:var(--dim); text-transform:uppercase }
+#chat-head .sp{ flex:1 }
+
+/* ======= the heavenly field behind the feed =======
+   aurora wash · god-rays (two counter-rotating fans) · breathing halo
+   dilating ring pulses · twinkling stars — all transform/opacity only */
+#feed{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  position:relative; z-index:1; padding:var(--u3) }
+#feedfx{ position:fixed; pointer-events:none; z-index:0; overflow:hidden }
+#feedfx .fx1, #feedfx .fx2{ position:absolute; inset:-40%;
+  background:repeating-radial-gradient(circle at 50% 40%, rgba(11,110,245,.55) 0 1px, transparent 1px 26px);
+  opacity:.08; animation:dilate var(--pulseT) linear infinite }
+#feedfx .fx2{ animation-delay:calc(var(--pulseT) / -2);
+  background:repeating-radial-gradient(circle at 50% 40%, rgba(255,178,64,.5) 0 1.5px, transparent 1.5px 40px) }
+@keyframes dilate{ 0%{ transform:scale(.7); opacity:0 } 18%{ opacity:.085 } 78%{ opacity:.055 } 100%{ transform:scale(1.22); opacity:0 } }
+#feedfx .fx3, #feedfx .fx4{ position:absolute; left:50%; top:40%; width:190vmin; height:190vmin;
+  transform:translate(-50%,-50%); border-radius:50%;
+  background:conic-gradient(from 0deg,
+    transparent 0 22deg,  rgba(11,110,245,.09) 30deg,  transparent 38deg 52deg,
+    rgba(255,196,87,.08)  60deg,  transparent 68deg 82deg,  rgba(0,180,216,.08) 90deg,
+    transparent 98deg 112deg, rgba(11,110,245,.09) 120deg, transparent 128deg 142deg,
+    rgba(255,196,87,.08) 150deg, transparent 158deg 172deg, rgba(0,180,216,.08) 180deg,
+    transparent 188deg 202deg, rgba(11,110,245,.09) 210deg, transparent 218deg 232deg,
+    rgba(255,196,87,.08) 240deg, transparent 248deg 262deg, rgba(0,180,216,.08) 270deg,
+    transparent 278deg 292deg, rgba(11,110,245,.09) 300deg, transparent 308deg 322deg,
+    rgba(255,196,87,.08) 330deg, transparent 338deg 360deg);
+  animation:spin 80s linear infinite }
+#feedfx .fx4{ width:150vmin; height:150vmin; animation:spinr 55s linear infinite;
+  background:conic-gradient(from 15deg,
+    transparent 0 40deg, rgba(255,215,130,.10) 48deg, transparent 56deg 130deg,
+    rgba(11,110,245,.07) 138deg, transparent 146deg 220deg,
+    rgba(255,215,130,.10) 228deg, transparent 236deg 310deg,
+    rgba(0,180,216,.07) 318deg, transparent 326deg 360deg) }
+#feedfx .halo{ position:absolute; left:50%; top:40%; width:120vmin; height:120vmin;
+  transform:translate(-50%,-50%); border-radius:50%;
+  background:radial-gradient(circle,
+    rgba(255,232,178,.14) 0 6%, transparent 16%,
+    transparent 30%, rgba(255,205,120,.11) 36%, transparent 43%,
+    transparent 52%, rgba(11,110,245,.08) 58%, transparent 65%,
+    transparent 74%, rgba(0,180,216,.06) 79%, transparent 85%);
+  animation:halo 11s ease-in-out infinite }
+@keyframes halo{ 0%,100%{ transform:translate(-50%,-50%) scale(.94); opacity:.85 }
+  50%{ transform:translate(-50%,-50%) scale(1.07); opacity:1 } }
+#feedfx .aur{ position:absolute; inset:-25%;
+  background:
+    radial-gradient(42% 34% at 30% 28%, rgba(255,214,140,.16), transparent 70%),
+    radial-gradient(46% 38% at 72% 62%, rgba(11,110,245,.12), transparent 70%),
+    radial-gradient(36% 30% at 60% 20%, rgba(0,180,216,.11), transparent 70%);
+  animation:aur 46s ease-in-out infinite alternate }
+@keyframes aur{ 0%{ transform:translate(-3%,-2%) scale(1) } 50%{ transform:translate(2%,3%) scale(1.08) }
+  100%{ transform:translate(-2%,2%) scale(1.02) } }
+#feedfx .stars{ position:absolute; inset:0 }
+#feedfx .stars span{ position:absolute; width:3px; height:3px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,244,214,1) 0 30%, rgba(255,214,140,.6) 60%, transparent 100%);
+  box-shadow:0 0 6px 1px rgba(255,214,140,.5); opacity:.15;
+  animation:twinkle var(--tw,9s) ease-in-out infinite; animation-delay:var(--twd,0s) }
+#feedfx .stars span.b{ background:radial-gradient(circle, #fff 0 30%, rgba(120,190,255,.65) 60%, transparent 100%);
+  box-shadow:0 0 7px 1px rgba(11,110,245,.35) }
+@keyframes twinkle{ 0%,100%{ opacity:.08; transform:scale(.8) }
+  50%{ opacity:.85; transform:scale(1.35) } }
+
+#feed .col{ max-width:76ch; margin:0 auto; display:flex; flex-direction:column; gap:var(--u2);
+  position:relative; z-index:1 }
+.msg{ padding:var(--u2) var(--u3); font-size:var(--t2); line-height:1.6; border-radius:var(--r1);
+  background:var(--panel); border:var(--hair) solid var(--line); box-shadow:0 1px 3px rgba(14,23,38,.05) }
+.msg.user{ align-self:flex-end; max-width:88%; background:var(--accent); color:#fff; border-color:var(--accent) }
+.msg.ai{ align-self:flex-start; max-width:100%; border-left:3px solid var(--accent); position:relative }
+.msg.ai .copy{ position:absolute; top:6px; right:6px; font-size:11px; letter-spacing:.06em;
+  color:var(--dim); border:var(--hair) solid var(--line); border-radius:6px; padding:3px 8px;
+  background:var(--panel); opacity:0; transition:opacity .15s ease }
+.msg.ai:hover .copy, .msg.ai .copy:focus-visible{ opacity:1 }
+.msg.ai .copy:hover{ color:var(--accent); border-color:var(--accent) }
+@media (hover:none){ .msg.ai .copy{ opacity:.6 } }
+.msg.err{ align-self:center; color:#b3261e; border-color:#e7b6b2; background:#fdf3f2; font-size:var(--t1);
+  display:flex; gap:var(--u2); align-items:center }
+.msg h1,.msg h2,.msg h3{ line-height:1.2; letter-spacing:-.01em; margin:var(--u2) 0 var(--u); font-weight:700 }
+.msg h1{ font-size:var(--t3) } .msg h2{ font-size:calc(var(--t2)*1.12) } .msg h3{ font-size:var(--t2) }
+.msg p{ margin:var(--u) 0 } .msg ul,.msg ol{ margin:var(--u) 0 var(--u) var(--u3) }
+.msg li{ margin:4px 0 }
+.msg code{ font-family:var(--f-mono); font-size:.87em; background:var(--panel2); padding:1px 5px;
+  border-radius:4px; border:var(--hair) solid var(--line) }
+.msg pre{ background:var(--panel2); border:var(--hair) solid var(--line); border-radius:var(--r1);
+  padding:var(--u2); overflow-x:auto; margin:var(--u) 0 }
+.msg pre code{ border:none; background:none; padding:0 }
+.msg blockquote{ border-left:3px solid var(--line); padding-left:var(--u2); color:var(--dim); margin:var(--u) 0 }
+.msg.ai strong{ color:var(--accent) }
+.msg .subtag{ font-family:var(--f-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent2); display:block; margin-bottom:4px }
+.typing{ display:inline-flex; gap:5px; align-items:center }
+.typing i{ width:6px; height:6px; border-radius:50%; background:var(--accent); animation:tb 1.2s ease-in-out infinite }
+.typing i:nth-child(2){ animation-delay:.2s } .typing i:nth-child(3){ animation-delay:.4s }
+@keyframes tb{ 0%,100%{ opacity:.25; transform:scale(.8) } 50%{ opacity:1; transform:scale(1.15) } }
+
+/* depth bar — four levels, full width */
+#levels{ position:relative; z-index:2; display:grid; grid-template-columns:repeat(4,1fr); gap:6px;
+  padding:8px var(--u3); border-bottom:var(--hair) solid var(--line);
+  background:rgba(255,255,255,.6); backdrop-filter:blur(8px) }
+.lvl{ display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 4px;
+  border:var(--hair) solid var(--line); border-radius:var(--r1); background:var(--panel);
+  min-height:44px; transition:border-color .15s, box-shadow .2s, transform .12s }
+.lvl b{ font-size:12.5px; font-weight:700; letter-spacing:.04em }
+.lvl i{ font-style:normal; font-size:10.5px; color:var(--dim) }
+.lvl:hover{ border-color:var(--accent); box-shadow:0 0 0 3px var(--glow) }
+.lvl:active{ transform:scale(.97) }
+.lvl[data-lvl="0"] b{ color:#3d9df0 }
+.lvl[data-lvl="1"] b{ color:var(--accent) }
+.lvl[data-lvl="2"] b{ color:#0947b8 }
+.lvl[data-lvl="3"] b{ color:#7b3fe4 }
+.lvl[data-lvl="3"]:hover{ border-color:#7b3fe4; box-shadow:0 0 0 3px rgba(123,63,228,.16) }
+
+#composer{ flex:none; position:relative; z-index:3;
+  padding:var(--u2) var(--u3) calc(var(--u2) + var(--safe-b));
+  border-top:var(--hair) solid var(--line); background:rgba(255,255,255,.8); backdrop-filter:blur(10px) }
+#composer .wrap{ width:100%; display:flex; flex-direction:column; gap:var(--u) }
+#composer .row{ display:flex; gap:var(--u); align-items:flex-end }
+#prompt-in{ flex:1; background:var(--panel); border:var(--hair) solid var(--line); border-radius:var(--r1);
+  color:var(--ink); font:inherit; font-size:max(16px,var(--t1)); padding:9px var(--u2); resize:none;
+  max-height:152px; line-height:1.5; min-width:0 }
+#prompt-in:focus{ border-color:var(--accent); outline:none; box-shadow:0 0 0 3px var(--glow) }
+.btn{ border:var(--hair) solid var(--line); border-radius:var(--r1); padding:8px 16px;
+  letter-spacing:.05em; font-size:12.5px; font-weight:600; min-height:38px }
+.btn:hover{ border-color:var(--accent); color:var(--accent) }
+.btn.primary{ background:var(--accent); color:#fff; border-color:var(--accent) }
+.btn.primary:hover{ color:#fff; filter:brightness(1.08) }
+.btn.primary:disabled{ opacity:.5; cursor:default; filter:none }
+.ibtn{ width:38px; height:38px; flex:none; display:grid; place-items:center; color:var(--dim);
+  border:var(--hair) solid var(--line); border-radius:var(--r1); background:var(--panel) }
+.ibtn:hover{ color:var(--accent); border-color:var(--accent) }
+.ibtn.rec{ color:#fff; background:#e0443a; border-color:#e0443a; animation:recpulse 1.4s ease-in-out infinite }
+@keyframes recpulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(224,68,58,.4) } 50%{ box-shadow:0 0 0 6px rgba(224,68,58,0) } }
+#atts{ display:flex; flex-wrap:wrap; gap:6px }
+.att{ display:inline-flex; align-items:center; gap:6px; border:var(--hair) solid var(--line);
+  background:var(--panel2); border-radius:6px; padding:4px 8px; font-size:12px; color:var(--ink) }
+.att b{ font-weight:600; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.att .x{ color:var(--dim); font-weight:700; padding:0 2px; min-width:20px; min-height:20px }
+.att .x:hover{ color:#e0443a }
+
+/* ---------- 7. Footer ---------- */
+footer.bot{ position:relative; z-index:10; display:flex; align-items:center; justify-content:space-between;
+  padding:0 var(--u3) var(--safe-b); font-family:var(--f-mono); font-size:11px; letter-spacing:.1em;
+  color:var(--dim); border-top:var(--hair) solid var(--line); background:rgba(255,255,255,.72);
+  text-transform:uppercase }
+
+/* ---------- 9. Breakpoints ---------- */
+@media (max-width:899px){
+  main{ grid-template-columns:1fr }
+  #side{ position:fixed; z-index:40; top:calc(var(--header-h) + var(--safe-t)); bottom:0; left:0;
+    width:min(86vw, 340px); transform:translateX(-105%); transition:transform .28s cubic-bezier(.22,1,.36,1);
+    background:var(--panel); box-shadow:12px 0 40px rgba(14,23,38,.12) }
+  #side.open{ transform:none }
+  #side.open ~ #scrim, body.sideopen #scrim{ display:block }
+  #menu-btn{ display:grid }
+  #tagline{ display:none }
+  .realm{ padding:6px 10px; font-size:12px }
+  #levels{ padding:6px var(--u2) }
+  #chat-head{ padding:var(--u) var(--u2) }
+  #feed{ padding:var(--u2) }
+  footer.bot{ justify-content:center }
+  footer.bot .z2{ display:none }
+}
+@media (max-width:599px){
+  .lvl i{ display:none }
+  .lvl{ min-height:40px; padding:8px 2px }
+  #levels{ gap:4px }
+  #realms{ max-width:58vw; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none }
+  #realms::-webkit-scrollbar{ display:none }
+  .realm{ white-space:nowrap; flex:none }
+  #composer{ padding:var(--u) var(--u2) calc(var(--u) + var(--safe-b)) }
+  #feed{ padding:var(--u2) var(--u) }
+}
+@media (max-width:479px){
+  #wordmark{ font-size:var(--t2) }
+  header.top{ gap:var(--u); padding:var(--safe-t) var(--u2) 0 }
+  .realm{ padding:5px 8px; font-size:11px }
+  #realms{ padding:2px }
+  .lvl b{ font-size:11.5px }
+}
+@media (max-height:500px) and (orientation:landscape){
+  :root{ --header-h:56px; --footer-h:24px }
+}
+
+/* ---------- 10. Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important }
+  #feedfx .fx1{ opacity:.06; transform:scale(1) }
+  #feedfx .halo{ opacity:.9 }
+  #feedfx .aur{ opacity:.8 }
+  #feedfx .fx2, #feedfx .fx3, #feedfx .fx4, #feedfx .stars{ display:none }
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div id="app">
+  <header class="top">
+    <button class="hbtn" id="menu-btn" aria-label="Subjects" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 4h14M2 9h14M2 14h9"/></svg>
+    </button>
+    <div id="lockup">
+      <!-- Logo: hex frame · counter-rotating dash ring · orbiting node · pulsing core -->
+      <svg id="logo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <g class="g-hex">
+          <polygon points="32,6 54.5,19 54.5,45 32,58 9.5,45 9.5,19"/>
+          <polygon points="32,14 47.6,23 47.6,41 32,50 16.4,41 16.4,23" opacity=".35" stroke-width="1.5"/>
+        </g>
+        <g class="g-dash"><circle cx="32" cy="32" r="19" stroke-dasharray="4 5" stroke-width="1.5"/></g>
+        <g class="g-orb"><circle cx="32" cy="13" r="2.6" fill="currentColor" stroke="none"/></g>
+        <g class="g-core"><circle cx="32" cy="32" r="9"/><circle cx="32" cy="32" r="3" fill="currentColor" stroke="none"/></g>
+      </svg>
+      <span id="wordmark">Gods</span>
+      <span id="tagline">Spirituality knowledge console</span>
+    </div>
+    <span class="sp"></span>
+    <nav id="realms" aria-label="Realms"></nav>
+    <span class="sp"></span>
+  </header>
+
+  <main>
+    <aside id="side" aria-label="Subjects">
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search subjects — press /" aria-label="Search subjects">
+        <span id="count">100</span>
+      </div>
+      <div id="groups"></div>
+    </aside>
+
+    <section id="chat" aria-label="Chat">
+      <div id="feedfx" aria-hidden="true"><div class="aur"></div><div class="fx3"></div><div class="fx4"></div><div class="halo"></div><div class="fx1"></div><div class="fx2"></div><div class="stars" id="stars"></div></div>
+      <div id="chat-head">
+        <span class="cmark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4"><polygon points="32,8 52.8,20 52.8,44 32,56 11.2,44 11.2,20"/><circle cx="32" cy="32" r="10"/><circle cx="32" cy="32" r="3" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span>
+          <span id="subject-name">Oracle</span><br>
+          <span id="subject-cat">Deities — all subjects</span>
+        </span>
+        <span class="sp"></span>
+      </div>
+      <div id="levels" role="group" aria-label="Question depth">
+        <button class="lvl" data-lvl="0"><b>Novice</b><i>start from zero</i></button>
+        <button class="lvl" data-lvl="1"><b>Adept</b><i>go deeper</i></button>
+        <button class="lvl" data-lvl="2"><b>Scholar</b><i>sources &amp; debates</i></button>
+        <button class="lvl" data-lvl="3"><b>Guru</b><i>the frontier</i></button>
+      </div>
+      <div id="feed"><div class="col" id="msg-col"></div></div>
+      <div id="composer">
+        <div class="wrap">
+          <div id="atts" hidden></div>
+          <div class="row">
+            <button class="ibtn" id="att-btn" aria-label="Attach files">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 8.5l-5.3 5.3a3 3 0 0 1-4.2-4.2l6.4-6.4a2 2 0 0 1 2.8 2.8l-6.3 6.3a1 1 0 0 1-1.4-1.4l5.2-5.2"/></svg>
+            </button>
+            <input type="file" id="file-in" multiple hidden
+              accept=".txt,.md,.csv,.json,.html,.xml,.pdf,image/png,image/jpeg,image/gif,image/webp">
+            <textarea id="prompt-in" rows="1" placeholder="Ask the Oracle…" aria-label="Message"></textarea>
+            <button class="ibtn" id="mic-btn" aria-label="Dictate" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v3"/></svg>
+            </button>
+            <button class="btn" id="stop-btn" hidden>Stop</button>
+            <button class="btn primary" id="send-btn">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bot">
+    <span>© 2026 Gods</span>
+    <span class="z2">380+ subjects · one knowledge source</span>
+  </footer>
+</div>
+
+<div id="scrim"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   GODS console — runtime
+   1 subjects · 2 sidebar · 3 channels & chat · 4 streaming
+   5 markdown · 6 telemetry · 7 background · 8 ui chrome
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- 1. Subjects — 100, organized ---------- */
+const CATS = [
+['Ancient & Classical', ['Greek mythology','Roman religion','Etruscan religion','Minoan & Mycenaean','Egyptian mythology','Mesopotamian religion','Canaanite & Ugaritic myth','Hittite & Anatolian religion','Phoenician & Carthaginian','Pre-Islamic Arabian gods','Zoroastrian mythology','Vedic religion']],
+['European & Northern', ['Norse mythology','Anglo-Saxon & Germanic','Celtic mythology','Arthurian & Grail lore','Slavic mythology','Baltic mythology','Finnish & Kalevala','Basque mythology']],
+['Asian Traditions', ['Hindu deities','Chinese mythology','Japanese mythology','Korean shamanic myth','Tibetan Bon & folk religion','Mongolian Tengrism','Siberian shamanism','Southeast Asian spirit lore','Philippine mythology','Ainu tradition']],
+['Oceania & the Americas', ['Polynesian mythology','Māori tradition','Hawaiian religion','Melanesian & Micronesian','Aboriginal Dreamtime','Inuit mythology','Navajo & Pueblo religion','Plains & Woodland nations','Pacific Northwest nations','Aztec religion','Maya religion','Inca religion','Amazonian & Guaraní']],
+['African & Diaspora', ['Yoruba & the Orisha','Haitian Vodou','Santería & Lucumí','Candomblé & Umbanda','Akan & Ashanti tradition','Kongo & Bantu cosmology','Dogon cosmology','Zulu & Xhosa tradition','San & Khoikhoi belief','Hoodoo & conjure']],
+['World Religions', ['Judaism','Christianity','Catholicism','Eastern Orthodoxy','Protestantism','Mormonism & LDS','Islam','Sunni & Shia traditions','Hinduism','Buddhism','Theravada Buddhism','Zen Buddhism','Tibetan Buddhism','Sikhism','Jainism','Taoism','Confucianism','Shinto','Zoroastrianism','Baháʼí Faith','Druze','Yazidism','Mandaeism','Rastafari']],
+['Living Folk & Revival', ['Shamanism','Animism','Modern Paganism & Wicca','Druidry','Heathenry','Folk Christianity','Ancestor veneration','Spiritualism & mediums']],
+['Concepts & Themes', ['Creation myths','Flood myths','Afterlife & underworlds','Heaven & hell','Reincarnation','Karma & cosmic law','The soul','Prophecy & oracles','Sacrifice','Prayer & devotion','Meditation & contemplation','Enlightenment & salvation','Sin & redemption','Apocalypse & end times','Trickster figures','Dying & rising gods','Angels & demons','Spirits & ghosts','Fate & free will','The problem of evil','Miracles','Sacred time & calendars']],
+['Practice & Ritual', ['Ritual & liturgy','Pilgrimage','Festivals & holy days','Rites of passage','Fasting & asceticism','Monasticism','Sacred architecture','Sacred art & iconography','Sacred music & chant','Priesthood & clergy','Divination practices','Exorcism & apotropaia','Sacred dance & trance','Relics & shrines']],
+['Texts & Sources', ['The Hebrew Bible','The New Testament','Apocrypha & pseudepigrapha','The Quran','The Talmud','The Zohar','The Vedas & Upanishads','The Bhagavad Gita','Ramayana & Mahabharata','The Puranas','The Eddas','Epic of Gilgamesh','Egyptian Book of the Dead','Homer & Hesiod','Popol Vuh','Dead Sea Scrolls','Gnostic gospels','Tao Te Ching','I Ching','Lotus Sutra','Tibetan Book of the Dead','The Avesta']],
+['Mysticism & Esoterica', ['Kabbalah','Sufism','Christian mysticism','Gnosticism','Hermeticism','Neoplatonism','Mystery cults','Alchemy','Astrology','Tarot & cartomancy','Magic & occultism','Rosicrucians & Theosophy','Chakras & subtle body','Tantra','Near-death experiences']],
+['Study & Theory', ['Comparative mythology','Anthropology of religion','Psychology of religion','Jung & depth psychology','Sociology of religion','Philosophy of religion','Archaeology of religion','Cognitive science of religion','Religion & science','Secularism & atheism','New religious movements']],
+['Major Deities', ['Zeus','Hera','Athena','Apollo','Artemis','Poseidon','Hades','Dionysus','Hecate','Demeter & Persephone','Odin','Thor','Loki','Freyja','Ra & the solar cults','Isis & Osiris','Anubis','Marduk','Ishtar & Inanna','Shiva','Vishnu & the avatars','Krishna','Kali & Durga','Ganesha']],
+['Power & the Sacred', ['Sacred kingship','Axis mundi & world trees','Monotheism vs polytheism','Divine gender & the Goddess','Sacred animals','Totem & taboo','Dreams & visions','Holy war & martyrdom','Religious syncretism','Iconoclasm']],
+];
+const PHIL_CATS = [
+['Ancient Philosophy', ['Presocratics','Socrates & Plato','Aristotle','Stoicism','Epicureanism','Cynicism & Skepticism','Neoplatonism']],
+['Eastern Philosophy', ['Vedanta','Yoga & Samkhya','Buddhist philosophy','Madhyamaka & emptiness','Zen thought','Taoist philosophy','Confucian philosophy','The Kyoto School']],
+['Medieval & Scholastic', ['Augustine','Aquinas & Scholasticism','Maimonides & Jewish thought','Avicenna & Islamic philosophy','Averroes & the falsafa','Negative theology']],
+['Modern Philosophy', ['Descartes & rationalism','Locke, Hume & empiricism','Spinoza','Kant','Hegel & idealism','Schopenhauer','Kierkegaard','Nietzsche']],
+['Contemporary Thought', ['Existentialism','Phenomenology','Analytic philosophy','Pragmatism','Postmodernism','Philosophy of mind','Ethics & metaethics','Political philosophy']],
+['Philosophy of Religion', ['Arguments for God','The problem of evil','Faith & reason','Religious language','Miracles & testimony','Death & immortality','Science & religion','Atheism & agnosticism']],
+['Core Problems', ['Logic & epistemology','Metaphysics','Aesthetics','Free will & determinism','Personal identity','Philosophy of language','Philosophy of time','Consciousness & panpsychism','Virtue ethics','Utilitarianism & deontology']],
+['Thinkers & Currents', ['Wittgenstein','Heidegger','Sartre & de Beauvoir','Camus & the absurd','Simone Weil','Foucault & power','Whitehead & process thought','Nihilism & meaning','African philosophy','Islamic kalam']],
+];
+const CULT_CATS = [
+['Ancient Mystery Cults', ['Eleusinian Mysteries','Dionysian & Orphic cults','Mithraism','Cult of Isis','Roman imperial cult','Cybele & Attis']],
+['Gnostic & Heterodox', ['Gnostic sects','Manichaeism','Cathars & Bogomils','Hermetic circles']],
+['New Religious Movements', ['Scientology','Jehovah’s Witnesses','Hare Krishna (ISKCON)','Unification Church','Falun Gong','Nation of Islam','Theosophy & offshoots','Osho / Rajneesh movement','Transcendental Meditation','Mormon fundamentalism']],
+['Apocalyptic & Millenarian', ['Peoples Temple (Jonestown)','Branch Davidians','Heaven’s Gate','Aum Shinrikyo','Millerites & Adventism','The Family International']],
+['Modern & Fringe', ['Raëlism & UFO religions','New Age movement','Cargo cults','Modern Satanism & the panic','Conspiracy spirituality','Multi-level movements & gurus']],
+['Dynamics & Study', ['Cult vs sect vs NRM','Cult psychology & coercion','Charismatic leadership','Recruitment & retention','Exit counseling & recovery','Cults in law & media']],
+['Modern Case Studies', ['NXIVM','Synanon','The Manson Family','Order of the Solar Temple','The Source Family','Twelve Tribes','FLDS','La Luz del Mundo','Love Has Won','Rajneeshpuram','MOVE','Online gurus & parasocial cults']],
+['Research & Recovery', ['Thought reform (Lifton)','The BITE model','Anti-cult movement','Survivor narratives','Wellness & MLM spirituality','Doomsday prophecy failures','State personality cults','Financial exploitation patterns']],
+];
+const OCCULT_CATS = [
+['Western Esoterica', ['Hermetic tradition','Practical Kabbalah','Rosicrucianism','Freemasonry','The Golden Dawn','Thelema & Crowley','Chaos magic','Traditional witchcraft','Wicca & modern craft','Enochian magic','The grimoire tradition','Solomonic magic']],
+['Divination Arts', ['Tarot','Natal astrology','Horary & electional astrology','Numerology','Palmistry','Runes & rune casting','I Ching divination','Scrying & crystal gazing','Geomancy','Pendulum & dowsing']],
+['Magical Practice', ['Ritual magic','Sigils & talismans','Candle & folk magic','Herbal & kitchen magic','Protection & banishing','Invocation & evocation','Astral projection','Lucid dreaming','Energy work & auras','Sacred geometry']],
+['Alchemy & Hermetica', ['Spiritual alchemy','Laboratory alchemy','The Emerald Tablet','Corpus Hermeticum','Alchemical symbolism','The philosopher’s stone']],
+['Spirits & Entities', ['Demonology','Angelology','The Goetia','Familiars & spirit allies','Fae & elementals','Egregores & thoughtforms','Necromancy & the dead','Possession & exorcism lore']],
+['History & Figures', ['John Dee & Edward Kelley','Paracelsus','Agrippa','Eliphas Lévi','Madame Blavatsky','Aleister Crowley','Dion Fortune','Israel Regardie','The witch trials','The occult revival','Nazi occultism','Occultism in art & music']],
+];
+const REALMS = [
+  { id:'deities',    label:'Deities',    cats:CATS },
+  { id:'philosophy', label:'Philosophy', cats:PHIL_CATS },
+  { id:'occult',     label:'Occult',     cats:OCCULT_CATS },
+  { id:'cults',      label:'Cults',      cats:CULT_CATS },
+];
+const SUBJECTS = [];
+REALMS.forEach(r => r.cats.forEach(([cat, names]) =>
+  names.forEach(name => SUBJECTS.push({ id:SUBJECTS.length, name, cat, realm:r.id }))));
+
+const BASE_SYS ='You are the Oracle — the knowledge source of Gods, a spirituality knowledge console covering deities, mythology, religion, mysticism and belief across all cultures. You are a world-class scholar of comparative religion and anthropology: precise about primary sources, dates and degrees of certainty; you distinguish what scholars know, infer and merely guess. You are respectful of living faiths — describe, never proselytize, never mock. Use markdown with clear structure. Be substantive and information-dense; no filler.';
+const REALM_SYS = {
+  deities: ' The console is in the Deities realm: gods, mythologies, religions and practices across cultures.',
+  philosophy: ' The console is in the Philosophy realm. Answer with the rigor of a philosophy professor: reconstruct arguments precisely, name positions and their strongest objections, separate exegesis from evaluation, and cite the primary texts.',
+  cults: ' The console is in the Cults realm: mystery cults, new religious movements and high-control groups. Be rigorously factual and sourced; use "cult" as an analytical term and note where it is contested; treat victims of destructive groups with care and never sensationalize.',
+  occult: ' The console is in the Occult realm: Western esotericism, magic, divination and their history. Treat practices as a historian of esotericism would — explain systems, symbolism, texts and lineages in depth and on their own terms, while staying clear that you describe belief and practice rather than certify supernatural claims.',
+};
+const subjectSys = s => BASE_SYS + (REALM_SYS[S.realm]||'') + (s ? ' The user has selected the subject "'+s.name+'" (category: '+s.cat+'). Anchor your answers in this subject unless the user clearly asks to go beyond it, and volunteer connections beyond it where they illuminate it.' : '');
+
+/* ---------- state ---------- */
+const S = { proxy:false, busy:false, ctrl:null, active:null, realm:'deities', activeByRealm:{} };
+const channels = new Map();           /* key: 'all' | subject id → {history:[]} */
+const chan = k => { if(!channels.has(k)) channels.set(k,{history:[]}); return channels.get(k); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 2. Sidebar & realm tabs ---------- */
+const groups = $('#groups');
+function buildGroups(){
+  const realm = REALMS.find(r => r.id===S.realm);
+  groups.innerHTML='';
+  realm.cats.forEach(([cat, names], ci) => {
+    const d = document.createElement('details'); d.open = (ci===0);
+    const sm = document.createElement('summary');
+    sm.innerHTML = cat + '<span class="n">'+names.length+'</span>';
+    d.appendChild(sm);
+    const wrap = document.createElement('div'); wrap.className='subs';
+    names.forEach(name => {
+      const s = SUBJECTS.find(x => x.name===name && x.cat===cat && x.realm===S.realm);
+      const b = document.createElement('button');
+      b.className='sub'; b.textContent=name; b.dataset.id=s.id;
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', () => selectSubject(s.id===S.active ? null : s.id));
+      wrap.appendChild(b);
+    });
+    d.appendChild(wrap); groups.appendChild(d);
+  });
+  $('#count').textContent = SUBJECTS.filter(s=>s.realm===S.realm).length;
+  $('#search').value='';
+}
+const realmsNav = $('#realms');
+REALMS.forEach(r => {
+  const b=document.createElement('button');
+  b.className='realm'; b.textContent=r.label; b.dataset.realm=r.id;
+  b.setAttribute('aria-pressed', r.id===S.realm);
+  b.addEventListener('click', () => setRealm(r.id));
+  realmsNav.appendChild(b);
+});
+function setRealm(id){
+  if(S.realm===id) return;
+  S.activeByRealm[S.realm]=S.active;
+  S.realm=id;
+  $$('.realm').forEach(b=>{
+    const on=b.dataset.realm===id;
+    b.classList.toggle('active',on); b.setAttribute('aria-pressed',on);
+  });
+  buildGroups();
+  selectSubject(S.activeByRealm[id] ?? null, true);
+}
+buildGroups();
+$$('.realm')[0].classList.add('active');
+
+$('#search').addEventListener('input', function(){
+  const q=this.value.trim().toLowerCase();
+  $$('#groups details').forEach(d => {
+    const catHit = q && d.querySelector('summary').textContent.toLowerCase().includes(q);
+    let any=false;
+    d.querySelectorAll('.sub').forEach(b => {
+      const hit=!q || catHit || b.textContent.toLowerCase().includes(q);
+      b.style.display=hit?'':'none'; if(hit) any=true;
+    });
+    d.style.display=any?'':'none'; if(q) d.open=true;
+  });
+});
+addEventListener('keydown', e => {
+  if(e.key==='/' && !/input|textarea/i.test(e.target.tagName)){ e.preventDefault(); $('#search').focus(); }
+});
+
+function selectSubject(id, silent){
+  S.active = id;
+  $$('.sub').forEach(b => {
+    const on = id!==null && +b.dataset.id===id;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+    const hasDot = channels.has(+b.dataset.id) && chan(+b.dataset.id).history.length;
+    let dot=b.querySelector('.dot');
+    if(hasDot && !dot && !on){ dot=document.createElement('span'); dot.className='dot'; b.appendChild(dot); }
+    if(dot && (on || !hasDot)) dot.remove();
+  });
+  const s = id===null ? null : SUBJECTS[id];
+  const realm = REALMS.find(r=>r.id===S.realm);
+  $('#subject-name').textContent = s ? s.name : 'Oracle';
+  $('#subject-cat').textContent = s ? s.cat : realm.label+' — all subjects';
+  $('#prompt-in').placeholder = s ? 'Ask about '+s.name+'…' : 'Ask the Oracle…';
+  render();
+  if(!silent && innerWidth<900) closeSide();
+}
+
+/* ---------- 3. Chat rendering ---------- */
+const msgCol=$('#msg-col'), feed=$('#feed'), promptIn=$('#prompt-in');
+const key = () => S.active===null ? 'all-'+S.realm : S.active;
+const REALM_TOPIC = {
+  deities: 'the world’s gods, mythologies and religions',
+  philosophy: 'philosophy',
+  occult: 'Western esotericism and the occult',
+  cults: 'cults and new religious movements',
+};
+const LEVEL_PROMPTS = [
+  t => 'I’m a complete novice. Teach me the essentials of '+t+' from zero — clear and vivid, no assumed knowledge. End with what I should learn next.',
+  t => 'I know the basics of '+t+'. Take me a level deeper: the key structures, figures and texts, and one thing intermediate students usually miss.',
+  t => 'Treat me as a graduate student of '+t+': work from the primary sources and current scholarship, name the scholars, and lay out the live debates and contested points.',
+  t => 'Guru level on '+t+': take me to the frontier — the hardest open questions, the subtlest distinctions, and the strongest competing interpretations. Spare no complexity.',
+];
+$$('.lvl').forEach(b => b.addEventListener('click', () => {
+  const s = S.active===null ? null : SUBJECTS[S.active];
+  const topic = s ? s.name : REALM_TOPIC[S.realm];
+  let p = LEVEL_PROMPTS[+b.dataset.lvl](topic);
+  if(chan(key()).history.length) p += ' Choose an angle we haven’t covered yet in this conversation.';
+  send(p);
+}));
+function render(){
+  const h = chan(key()).history;
+  msgCol.innerHTML='';
+  h.forEach(m => addMsg(m.role==='user'?'user':'ai', m.display||m.content, m.subject));
+  feed.scrollTop=feed.scrollHeight;
+}
+function addMsg(cls, text, subject){
+  const el=document.createElement('div'); el.className='msg '+cls;
+  if(cls==='ai'){
+    el.innerHTML=(subject?'<span class="subtag">'+subject+'</span>':'')+md(text);
+    if(text) addCopy(el, text);
+  } else el.textContent=text;
+  msgCol.appendChild(el); feed.scrollTop=feed.scrollHeight;
+  return el;
+}
+function addCopy(el, text){
+  const b=document.createElement('button'); b.className='copy'; b.textContent='Copy';
+  b.setAttribute('aria-label','Copy response');
+  b.addEventListener('click', ()=>{
+    navigator.clipboard && navigator.clipboard.writeText(text).then(()=>{
+      b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1200);
+    });
+  });
+  el.appendChild(b);
+}
+
+/* ---------- 4. Streaming ---------- */
+function callAPI(system, messages, signal){
+  const chk=r=>{ if(!r.ok) throw new Error('API error '+r.status+(r.status===529?' — overloaded, retry':'')); return r; };
+  if(!S.proxy) return Promise.reject(new Error('Knowledge source offline — this site needs its backend deployed (see README).'));
+  return fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({messages, system, max_tokens:2048}), signal}).then(chk);
+}
+async function run(){
+  if(S.busy) return;
+  const k=key(), c=chan(k);
+  const s=S.active===null?null:SUBJECTS[S.active];
+  const ai=addMsg('ai',''); ai.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  S.busy=true; S.ctrl=new AbortController();
+  $('#stop-btn').hidden=false; $('#send-btn').disabled=true;
+  let acc='';
+  try{
+    const res=await callAPI(subjectSys(s), c.history.map(m=>({role:m.role,content:m.content})), S.ctrl.signal);
+    const reader=res.body.getReader(), dec=new TextDecoder(); let buf='';
+    while(true){
+      const {done,value}=await reader.read(); if(done) break;
+      buf+=dec.decode(value,{stream:true});
+      let nl;
+      while((nl=buf.indexOf('\n'))>=0){
+        const line=buf.slice(0,nl).trim(); buf=buf.slice(nl+1);
+        if(!line.startsWith('data:')) continue;
+        const data=line.slice(5).trim();
+        if(!data || data==='[DONE]') continue;
+        let j; try{ j=JSON.parse(data); }catch(e){ continue; }
+        if(j.type==='content_block_delta' && j.delta && j.delta.text){
+          acc+=j.delta.text;
+          ai.innerHTML=(s?'<span class="subtag">'+s.name+'</span>':'')+md(acc);
+          if(feed.scrollHeight-feed.scrollTop-feed.clientHeight<180) feed.scrollTop=feed.scrollHeight;
+        }
+        if(j.type==='error') throw new Error((j.error&&j.error.message)||'stream error');
+      }
+    }
+    if(!acc) throw new Error('Empty response — retry');
+    c.history.push({role:'assistant', content:acc, subject:s?s.name:null});
+    ai.innerHTML=(s?'<span class="subtag">'+s.name+'</span>':'')+md(acc);
+    addCopy(ai, acc);
+  }catch(err){
+    ai.remove();
+    if(err.name==='AbortError'){
+      if(acc){ c.history.push({role:'assistant',content:acc,subject:s?s.name:null}); addMsg('ai',acc,s?s.name:null); }
+    }else{
+      const el=document.createElement('div'); el.className='msg err';
+      el.textContent=err.message+' ';
+      const b=document.createElement('button'); b.className='btn'; b.textContent='Retry';
+      b.addEventListener('click',()=>{ el.remove(); run(); });
+      el.appendChild(b); msgCol.appendChild(el); feed.scrollTop=feed.scrollHeight;
+    }
+  }finally{
+    S.busy=false; S.ctrl=null;
+    $('#stop-btn').hidden=true; $('#send-btn').disabled=false;
+  }
+}
+function send(text){
+  if(S.busy) return;
+  text=(text||'').trim();
+  if(!text && !atts.length) return;
+  if(!text) text='Please examine the attached file'+(atts.length>1?'s':'')+'.';
+  let content=text, display=text;
+  if(atts.length){
+    content=[];
+    atts.forEach(a=>{
+      if(a.kind==='image') content.push({type:'image', source:{type:'base64', media_type:a.type, data:a.data}});
+      else if(a.kind==='pdf') content.push({type:'document', source:{type:'base64', media_type:'application/pdf', data:a.data}});
+      else content.push({type:'text', text:'[Attached file: '+a.name+']\n\n'+a.data});
+    });
+    content.push({type:'text', text});
+    display=text+'\n📎 '+atts.map(a=>a.name).join(' · ');
+    clearAtts();
+  }
+  chan(key()).history.push({role:'user', content, display});
+  addMsg('user', display);
+  promptIn.value=''; promptIn.style.height='auto';
+  run();
+}
+
+/* ---------- attachments ---------- */
+let atts=[];
+const attsEl=$('#atts'), fileIn=$('#file-in');
+$('#att-btn').addEventListener('click', ()=>fileIn.click());
+fileIn.addEventListener('change', ()=>{ [...fileIn.files].forEach(addFile); fileIn.value=''; });
+function totalBytes(){ return atts.reduce((n,a)=>n+(a.bytes||0),0); }
+function addFile(f){
+  if(f.size > 4*1024*1024 || totalBytes()+f.size > 6*1024*1024){
+    alert(f.name+' is too large (4 MB per file, 6 MB total).'); return;
+  }
+  const isImg=/^image\/(png|jpeg|gif|webp)$/.test(f.type);
+  const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let a;
+    if(isImg) a={name:f.name, type:f.type, kind:'image', data:rd.result.split(',')[1], bytes:f.size};
+    else if(isPdf) a={name:f.name, type:f.type, kind:'pdf', data:rd.result.split(',')[1], bytes:f.size};
+    else a={name:f.name, type:f.type, kind:'text', data:rd.result, bytes:f.size};
+    atts.push(a); drawAtts();
+  };
+  if(isImg||isPdf) rd.readAsDataURL(f); else rd.readAsText(f);
+}
+function drawAtts(){
+  attsEl.hidden=!atts.length;
+  attsEl.innerHTML='';
+  atts.forEach((a,i)=>{
+    const c=document.createElement('span'); c.className='att';
+    c.innerHTML='📎 <b></b>';
+    c.querySelector('b').textContent=a.name;
+    const x=document.createElement('button'); x.className='x'; x.textContent='×';
+    x.setAttribute('aria-label','Remove '+a.name);
+    x.addEventListener('click', ()=>{ atts.splice(i,1); drawAtts(); });
+    c.appendChild(x); attsEl.appendChild(c);
+  });
+}
+function clearAtts(){ atts=[]; drawAtts(); }
+
+/* ---------- voice dictation ---------- */
+const SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const micBtn = $('#mic-btn');
+if(!SRec) micBtn.hidden=true;
+let rec=null, recOn=false;
+micBtn.addEventListener('click', ()=>{
+  if(recOn){ rec.stop(); return; }
+  rec=new SRec();
+  rec.continuous=true; rec.interimResults=true; rec.lang=navigator.language||'en-US';
+  rec.onresult=e=>{
+    let fin='';
+    for(let i=e.resultIndex;i<e.results.length;i++)
+      if(e.results[i].isFinal) fin+=e.results[i][0].transcript;
+    if(fin){
+      promptIn.value=(promptIn.value?promptIn.value.replace(/\s*$/,' '):'')+fin.trim();
+      promptIn.dispatchEvent(new Event('input'));
+    }
+  };
+  rec.onend=()=>{ recOn=false; micBtn.classList.remove('rec'); micBtn.setAttribute('aria-pressed','false'); };
+  rec.onerror=()=>{ recOn=false; micBtn.classList.remove('rec'); micBtn.setAttribute('aria-pressed','false'); };
+  try{ rec.start(); recOn=true; micBtn.classList.add('rec'); micBtn.setAttribute('aria-pressed','true'); }
+  catch(e){}
+});
+$('#send-btn').addEventListener('click', ()=>send(promptIn.value));
+$('#stop-btn').addEventListener('click', ()=>S.ctrl&&S.ctrl.abort());
+promptIn.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(promptIn.value); }
+});
+promptIn.addEventListener('input', ()=>{ promptIn.style.height='auto'; promptIn.style.height=Math.min(promptIn.scrollHeight,152)+'px'; });
+if(window.visualViewport){
+  visualViewport.addEventListener('resize', ()=>{
+    const off=Math.max(0, innerHeight-visualViewport.height-visualViewport.offsetTop);
+    $('#app').style.bottom=off+'px';
+  });
+}
+
+/* ---------- 5. Markdown (minimal, safe) ---------- */
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function inline(s){
+  return s
+    .replace(/`([^`]+)`/g,(_,c)=>'<code>'+c+'</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+function md(src){
+  const lines=esc(src).split('\n'); let out='', inCode=false, inUl=false, inOl=false, para=[];
+  const flushP=()=>{ if(para.length){ out+='<p>'+inline(para.join(' '))+'</p>'; para=[]; } };
+  const flushL=()=>{ if(inUl){out+='</ul>';inUl=false;} if(inOl){out+='</ol>';inOl=false;} };
+  for(const raw of lines){
+    if(raw.trim().startsWith('```')){ flushP(); flushL();
+      out+= inCode ? '</code></pre>' : '<pre><code>'; inCode=!inCode; continue; }
+    if(inCode){ out+=raw+'\n'; continue; }
+    const l=raw.trim(); let m;
+    if(!l){ flushP(); flushL(); continue; }
+    if(m=l.match(/^(#{1,3})\s+(.*)/)){ flushP(); flushL(); const n=m[1].length; out+='<h'+n+'>'+inline(m[2])+'</h'+n+'>'; continue; }
+    if(m=l.match(/^[-*•]\s+(.*)/)){ flushP(); if(inOl){out+='</ol>';inOl=false;} if(!inUl){out+='<ul>';inUl=true;} out+='<li>'+inline(m[1])+'</li>'; continue; }
+    if(m=l.match(/^\d+[.)]\s+(.*)/)){ flushP(); if(inUl){out+='</ul>';inUl=false;} if(!inOl){out+='<ol>';inOl=true;} out+='<li>'+inline(m[1])+'</li>'; continue; }
+    if(m=l.match(/^&gt;\s?(.*)/)){ flushP(); flushL(); out+='<blockquote>'+inline(m[1])+'</blockquote>'; continue; }
+    if(l==='---'||l==='***'){ flushP(); flushL(); out+='<hr>'; continue; }
+    para.push(l);
+  }
+  flushP(); flushL(); if(inCode) out+='</code></pre>';
+  return out;
+}
+
+/* ---------- 6. Backend probe ---------- */
+(async function probe(){
+  if(location.protocol==='file:') return;
+  try{ const r=await fetch('/api/chat',{method:'GET'}); S.proxy=(r.status===405); }
+  catch(e){ S.proxy=false; }
+})();
+
+/* ---------- 7. Background — hex lattice + drifting glow ---------- */
+const bg=$('#bg'), bctx=bg.getContext('2d');
+const bgStatic = RM || matchMedia('(pointer: coarse)').matches || innerWidth<600;
+function sizeBg(){
+  const d=Math.min(devicePixelRatio||1,2);
+  bg.width=innerWidth*d; bg.height=innerHeight*d;
+  bctx.setTransform(d,0,0,d,0,0);
+}
+let hexLayer=null;
+function buildHexLayer(){
+  const d=Math.min(devicePixelRatio||1,2), w=innerWidth, h=innerHeight, r=34;
+  hexLayer=document.createElement('canvas');
+  hexLayer.width=w*d; hexLayer.height=h*d;
+  const c=hexLayer.getContext('2d'); c.setTransform(d,0,0,d,0,0);
+  c.strokeStyle='rgba(11,110,245,.055)'; c.lineWidth=1;
+  const dx=r*1.5, dy=r*Math.sqrt(3)/2;
+  for(let row=-1; row*dy*2<h+r*2; row++){
+    for(let col=-1; col*dx<w+r; col++){
+      const cx=col*dx, cy=row*dy*2 + (col%2? dy:0);
+      c.beginPath();
+      for(let k=0;k<6;k++){
+        const a=Math.PI/180*(60*k);
+        const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
+        k?c.lineTo(x,y):c.moveTo(x,y);
+      }
+      c.closePath(); c.stroke();
+    }
+  }
+}
+const blobs=[...Array(4)].map((_,i)=>({ p:i/4, sp:.00003+.00001*i, r:260+90*i, hue:i%2 }));
+function drawBg(t){
+  const w=innerWidth,h=innerHeight;
+  bctx.clearRect(0,0,w,h);
+  blobs.forEach(b=>{
+    const a=(b.p + t*b.sp)%1 * Math.PI*2;
+    const x=w/2 + Math.cos(a)*w*.36, y=h/2 + Math.sin(a*1.3)*h*.32;
+    const g=bctx.createRadialGradient(x,y,0,x,y,b.r);
+    g.addColorStop(0, b.hue?'rgba(0,180,216,.07)':'rgba(11,110,245,.07)');
+    g.addColorStop(1,'rgba(255,255,255,0)');
+    bctx.fillStyle=g; bctx.beginPath(); bctx.arc(x,y,b.r,0,Math.PI*2); bctx.fill();
+  });
+  if(hexLayer) bctx.drawImage(hexLayer, 0, 0, w, h);
+}
+let lastDraw=0, longFrames=0, lastFrame=0, bgOn=!bgStatic;
+function loop(now){
+  if(!bgOn) return;
+  requestAnimationFrame(loop);
+  if(document.hidden) return;
+  if(now-lastDraw<33) return;
+  if(lastFrame && now-lastFrame>60){ if(++longFrames>=3){ bgOn=false; drawBg(0); return; } }
+  else longFrames=0;
+  lastFrame=now; lastDraw=now;
+  drawBg(now);
+}
+sizeBg(); buildHexLayer(); drawBg(0);
+if(!bgStatic) requestAnimationFrame(loop);
+addEventListener('resize', ()=>{ sizeBg(); buildHexLayer(); drawBg(0); });
+addEventListener('orientationchange', ()=>setTimeout(()=>{ sizeBg(); buildHexLayer(); drawBg(0); },120));
+
+/* keep feed fx sized to the chat pane */
+function sizeFx(){
+  const r=$('#chat').getBoundingClientRect(), fx=$('#feedfx');
+  fx.style.left=r.left+'px'; fx.style.top=r.top+'px';
+  fx.style.width=r.width+'px'; fx.style.height=r.height+'px';
+}
+sizeFx(); addEventListener('resize', sizeFx);
+
+/* twinkling stars — deterministic golden-angle scatter */
+(function(){
+  const stars=$('#stars');
+  for(let i=0;i<26;i++){
+    const s=document.createElement('span');
+    s.style.left=((i*61+13)%100)+'%';
+    s.style.top=((i*37+7)%100)+'%';
+    const sz=2+(i%3); s.style.width=sz+'px'; s.style.height=sz+'px';
+    s.style.setProperty('--tw',(7+(i%6)*1.8)+'s');
+    s.style.setProperty('--twd',(-(i*1.3))+'s');
+    if(i%3===1) s.className='b';
+    stars.appendChild(s);
+  }
+})();
+
+/* ---------- 8. UI chrome ---------- */
+$('footer.bot .z2').textContent = SUBJECTS.length+' subjects · one knowledge source';
+
+const side=$('#side'), scrim=$('#scrim');
+function openSide(){ side.classList.add('open'); document.body.classList.add('sideopen'); scrim.style.display='block'; $('#menu-btn').setAttribute('aria-expanded','true'); }
+function closeSide(){ side.classList.remove('open'); document.body.classList.remove('sideopen'); scrim.style.display='none'; $('#menu-btn').setAttribute('aria-expanded','false'); }
+$('#menu-btn').addEventListener('click', ()=> side.classList.contains('open') ? closeSide() : openSide());
+scrim.addEventListener('click', closeSide);
+
+addEventListener('keydown', e=>{
+  if(e.key==='Escape'){
+    if(recOn && rec) rec.stop();
+    else if(side.classList.contains('open')) closeSide();
+    else if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+});
+
+selectSubject(null, true);
+</script>
+</body>
+</html>
