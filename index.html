@@ -174,11 +174,12 @@ main{ position:relative; display:grid; grid-template-columns:var(--side-w) 1fr; 
   position:relative; z-index:3 }
 #chat-head .cmark{ width:22px; height:22px; color:var(--accent); flex:none }
 #chat-head .cmark svg{ width:100%; height:100% }
-#chat-head .ctitle{ min-width:0; overflow:hidden }
-#subject-name{ display:block; font-size:var(--t1); font-weight:700; letter-spacing:-.01em; line-height:1.3;
+#chat-head .ctitle{ min-width:0; overflow:hidden; display:flex; flex-direction:column;
+  justify-content:center; gap:1px }
+#subject-name{ display:block; font-size:var(--t1); font-weight:700; letter-spacing:-.01em; line-height:1.15;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 #subject-cat{ display:block; font-family:var(--f-mono); font-size:10px; letter-spacing:.1em; color:var(--dim);
-  text-transform:uppercase; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  text-transform:uppercase; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 #chat-head .sp{ flex:1 }
 
 /* Pray / Meditate — fill the rest of the Oracle bar */
@@ -330,17 +331,19 @@ main{ position:relative; display:grid; grid-template-columns:var(--side-w) 1fr; 
 .typing i:nth-child(2){ animation-delay:.2s } .typing i:nth-child(3){ animation-delay:.4s }
 @keyframes tb{ 0%,100%{ opacity:.25; transform:scale(.8) } 50%{ opacity:1; transform:scale(1.15) } }
 
-/* depth bar — four levels, full width */
+/* depth bar — four levels, full width, same height as the top bars */
 #levels{ position:relative; z-index:2; display:grid; grid-template-columns:repeat(4,1fr); gap:6px;
-  padding:8px var(--u3); border-top:var(--hair) solid var(--line);
+  padding:7px var(--u3); border-top:var(--hair) solid var(--line);
   background:rgba(255,255,255,.6); backdrop-filter:blur(8px) }
-.lvl{ display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 4px;
+.lvl{ display:flex; flex-direction:row; align-items:center; justify-content:center; gap:6px; padding:4px 8px;
   border:var(--hair) solid var(--line); border-radius:var(--r1); background:var(--panel);
-  min-height:44px; transition:border-color .15s, box-shadow .2s, transform .12s }
+  min-height:32px; transition:border-color .15s, box-shadow .2s, transform .12s }
 .lvl b{ font-size:12.5px; font-weight:700; letter-spacing:.04em }
-.lvl i{ font-style:normal; font-size:10.5px; color:var(--dim) }
+.lvl i{ font-style:normal; font-size:10px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 @media (hover:hover){ .lvl:hover{ border-color:var(--accent); box-shadow:0 0 0 3px var(--glow) } }
 .lvl:active{ transform:scale(.97); border-color:var(--accent) }
+.lvl.qbusy{ border-color:var(--accent); animation:qpulse 1s ease-in-out infinite }
+@keyframes qpulse{ 0%,100%{ box-shadow:0 0 0 0 var(--glow) } 50%{ box-shadow:0 0 0 5px rgba(11,110,245,0) } }
 .lvl[data-lvl="0"] b{ color:#3d9df0 }
 .lvl[data-lvl="1"] b{ color:var(--accent) }
 .lvl[data-lvl="2"] b{ color:#0947b8 }
@@ -348,21 +351,21 @@ main{ position:relative; display:grid; grid-template-columns:var(--side-w) 1fr; 
 .lvl[data-lvl="3"]:hover{ border-color:#7b3fe4; box-shadow:0 0 0 3px rgba(123,63,228,.16) }
 
 #composer{ flex:none; position:relative; z-index:3;
-  padding:var(--u2) var(--u3) calc(var(--u2) + var(--safe-b));
+  padding:7px var(--u3) calc(7px + var(--safe-b));
   border-top:var(--hair) solid var(--line); background:rgba(255,255,255,.8); backdrop-filter:blur(10px) }
-#composer .wrap{ width:100%; display:flex; flex-direction:column; gap:var(--u) }
+#composer .wrap{ width:100%; display:flex; flex-direction:column; gap:6px }
 #composer .row{ display:flex; gap:var(--u); align-items:flex-end }
 #prompt-in{ flex:1; background:var(--panel); border:var(--hair) solid var(--line); border-radius:var(--r1);
-  color:var(--ink); font:inherit; font-size:max(16px,var(--t1)); padding:9px var(--u2); resize:none;
-  max-height:152px; line-height:1.5; min-width:0 }
+  color:var(--ink); font:inherit; font-size:max(16px,var(--t1)); padding:5px 12px; resize:none;
+  min-height:32px; max-height:152px; line-height:1.4; min-width:0 }
 #prompt-in:focus{ border-color:var(--accent); outline:none; box-shadow:0 0 0 3px var(--glow) }
-.btn{ border:var(--hair) solid var(--line); border-radius:var(--r1); padding:8px 16px;
-  letter-spacing:.05em; font-size:12.5px; font-weight:600; min-height:38px; flex:none; white-space:nowrap }
+.btn{ border:var(--hair) solid var(--line); border-radius:var(--r1); padding:5px 14px;
+  letter-spacing:.05em; font-size:12.5px; font-weight:600; min-height:32px; flex:none; white-space:nowrap }
 @media (hover:hover){ .btn:hover{ border-color:var(--accent); color:var(--accent) } }
 .btn.primary{ background:var(--accent); color:#fff; border-color:var(--accent) }
 .btn.primary:hover{ color:#fff; filter:brightness(1.08) }
 .btn.primary:disabled{ opacity:.5; cursor:default; filter:none }
-.ibtn{ width:38px; height:38px; flex:none; display:grid; place-items:center; color:var(--dim);
+.ibtn{ width:32px; height:32px; flex:none; display:grid; place-items:center; color:var(--dim);
   border:var(--hair) solid var(--line); border-radius:var(--r1); background:var(--panel) }
 @media (hover:hover){ .ibtn:hover{ color:var(--accent); border-color:var(--accent) } }
 .ibtn:active{ color:var(--accent); border-color:var(--accent) }
@@ -410,9 +413,9 @@ footer.bot{ position:relative; z-index:10; display:flex; align-items:center; jus
   .realm{ flex:1 1 0; padding:6px 1px; font-size:11px; min-height:34px; text-align:center;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0 }
   .lvl i{ display:none }
-  .lvl{ min-height:40px; padding:8px 2px }
+  .lvl{ min-height:34px; padding:6px 2px }
   .lvl b{ font-size:11.5px }
-  #levels{ gap:4px; padding:6px var(--u) }
+  #levels{ gap:4px; padding:5px var(--u) }
   #composer{ padding:var(--u) var(--u2) calc(var(--u) + var(--safe-b)) }
   #feed{ padding:var(--u2) var(--u) }
   #side{ top:calc(var(--header-h) + var(--safe-t)) }
@@ -474,7 +477,7 @@ footer.bot{ position:relative; z-index:10; display:flex; align-items:center; jus
           <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4"><polygon points="32,8 52.8,20 52.8,44 32,56 11.2,44 11.2,20"/><circle cx="32" cy="32" r="10"/><circle cx="32" cy="32" r="3" fill="currentColor" stroke="none"/></svg>
         </span>
         <span class="ctitle">
-          <span id="subject-name">Oracle</span><br>
+          <span id="subject-name">Oracle</span>
           <span id="subject-cat">Deities — all subjects</span>
         </span>
         <div id="rites">
@@ -745,20 +748,39 @@ const REALM_TOPIC = {
   science: 'science',
   arts: 'the arts',
 };
-const LEVEL_NAMES = ['Novice','Adept','Scholar','Guru'];
-const LEVEL_PROMPTS = [
-  t => 'Pose one specific, concrete beginner question about '+t+' — a real question a curious newcomer would actually ask, not a generic "explain the basics". State the question in bold, then answer it clearly and vividly, assuming no prior knowledge.',
-  t => 'Pose one specific intermediate question about '+t+' — the kind a serious student who already knows the fundamentals would ask. State the question in bold, then answer it in depth, including what intermediate students usually get wrong about it.',
-  t => 'Pose one specific advanced question about '+t+' that specialists actively debate. State the question in bold, then answer it from the primary sources and current scholarship — name the key figures and works, and lay out where the disagreement lies.',
-  t => 'Pose one of the hardest, most specific open questions in '+t+' — a precise question at the very edge of what is known or resolvable. State the question in bold, then take me through the strongest competing answers with full rigor. Spare no complexity.',
+/* Depth buttons: first generate one real, specific question at the chosen
+   level, then send that exact question into the chat as the user message. */
+const LEVEL_QGEN = [
+  'a beginner question — concrete and curious, the kind a newcomer to the field actually asks',
+  'an intermediate question — one that assumes the fundamentals and probes structure, sources or mechanism',
+  'an advanced question that specialists actively debate — precise, scholarly, pointed',
+  'one of the hardest open questions in the field — precise, at the very edge of what is known or resolvable',
 ];
-$$('.lvl').forEach(b => b.addEventListener('click', () => {
+/* fallback if question generation itself fails */
+const LEVEL_PROMPTS = [
+  t => 'Pose one specific beginner question about '+t+' and answer it clearly, assuming no prior knowledge.',
+  t => 'Pose one specific intermediate question about '+t+' and answer it in depth.',
+  t => 'Pose one specific advanced question about '+t+' that specialists debate, and answer it from sources and scholarship.',
+  t => 'Pose one of the hardest open questions in '+t+' and take me through the strongest competing answers.',
+];
+let qgenBusy=false;
+$$('.lvl').forEach(b => b.addEventListener('click', async () => {
+  if(S.busy || qgenBusy) return;
   const s = S.active===null ? null : SUBJECTS[S.active];
   const topic = s ? s.name : REALM_TOPIC[S.realm];
   const lvl = +b.dataset.lvl;
-  let p = LEVEL_PROMPTS[lvl](topic);
-  if(chan(key()).history.length) p += ' Pick a question we haven’t touched yet in this conversation.';
-  send(p, LEVEL_NAMES[lvl]+' question — '+topic);
+  qgenBusy=true; b.classList.add('qbusy');
+  let q='';
+  try{
+    const sys='You write one single excellent question about '+topic+'. It must be '+LEVEL_QGEN[lvl]+
+      '. Output ONLY the question itself — ideally one sentence, no preamble, no quotation marks, no answer.';
+    const avoid = chan(key()).history.length
+      ? '\nDo not re-ask anything similar to this conversation so far:\n'+convoExcerpt().slice(-1500) : '';
+    q=(await streamOnce(sys, [{role:'user', content:'Write the question.'+avoid}],
+        new AbortController().signal, ()=>{})).trim().replace(/^["“]+|["”]+$/g,'');
+  }catch(err){ q=''; }
+  qgenBusy=false; b.classList.remove('qbusy');
+  send(q || LEVEL_PROMPTS[lvl](topic));
 }));
 function render(){
   const h = chan(key()).history;
@@ -793,46 +815,73 @@ function callAPI(system, messages, signal){
   return fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
     body:JSON.stringify({messages, system, max_tokens:2048}), signal}).then(chk);
 }
+/* shared streaming with automatic backoff on overload (Anthropic 529 / rate limits) */
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const RETRYABLE = m => /529|overload|rate.?limit|too many|429/i.test(m||'');
+async function streamOnce(system, messages, signal, onDelta){
+  const res=await callAPI(system, messages, signal);
+  const reader=res.body.getReader(), dec=new TextDecoder(); let buf='', acc='';
+  while(true){
+    const {done,value}=await reader.read(); if(done) break;
+    buf+=dec.decode(value,{stream:true});
+    let nl;
+    while((nl=buf.indexOf('\n'))>=0){
+      const line=buf.slice(0,nl).trim(); buf=buf.slice(nl+1);
+      if(!line.startsWith('data:')) continue;
+      const data=line.slice(5).trim();
+      if(!data || data==='[DONE]') continue;
+      let j; try{ j=JSON.parse(data); }catch(e){ continue; }
+      if(j.type==='content_block_delta' && j.delta && j.delta.text){ acc+=j.delta.text; onDelta(acc); }
+      if(j.type==='error') throw new Error((j.error&&j.error.message)||'stream error');
+    }
+  }
+  if(!acc) throw new Error('Empty response');
+  return acc;
+}
+async function streamWithRetry(system, messages, signal, onDelta, onWait){
+  for(let a=0;;a++){
+    try{ return await streamOnce(system, messages, signal, onDelta); }
+    catch(err){
+      if(err.name==='AbortError' || a>=3 || !RETRYABLE(err.message)) throw err;
+      onWait && onWait(a+1);
+      await sleep(900*Math.pow(2,a) + Math.random()*500);
+      if(signal.aborted){ const e=new Error('aborted'); e.name='AbortError'; throw e; }
+    }
+  }
+}
+
 async function run(){
   if(S.busy) return;
   const k=key(), c=chan(k);
   const s=S.active===null?null:SUBJECTS[S.active];
   const ai=addMsg('ai',''); ai.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  /* pin the view to the TOP of the incoming response — no auto-scroll while
+     it streams, so it can be read from the beginning */
+  feed.scrollTop = Math.max(0, ai.offsetTop - 8);
   S.busy=true; S.ctrl=new AbortController();
   $('#stop-btn').hidden=false; $('#send-btn').disabled=true;
-  let acc='';
+  const tag = s?'<span class="subtag">'+s.name+'</span>':'';
+  let last='';
   try{
-    const res=await callAPI(subjectSys(s), c.history.map(m=>({role:m.role,content:m.content})), S.ctrl.signal);
-    const reader=res.body.getReader(), dec=new TextDecoder(); let buf='';
-    while(true){
-      const {done,value}=await reader.read(); if(done) break;
-      buf+=dec.decode(value,{stream:true});
-      let nl;
-      while((nl=buf.indexOf('\n'))>=0){
-        const line=buf.slice(0,nl).trim(); buf=buf.slice(nl+1);
-        if(!line.startsWith('data:')) continue;
-        const data=line.slice(5).trim();
-        if(!data || data==='[DONE]') continue;
-        let j; try{ j=JSON.parse(data); }catch(e){ continue; }
-        if(j.type==='content_block_delta' && j.delta && j.delta.text){
-          acc+=j.delta.text;
-          ai.innerHTML=(s?'<span class="subtag">'+s.name+'</span>':'')+md(acc);
-          if(feed.scrollHeight-feed.scrollTop-feed.clientHeight<180) feed.scrollTop=feed.scrollHeight;
-        }
-        if(j.type==='error') throw new Error((j.error&&j.error.message)||'stream error');
-      }
-    }
-    if(!acc) throw new Error('Empty response — retry');
+    const acc=await streamWithRetry(
+      subjectSys(s), c.history.map(m=>({role:m.role,content:m.content})), S.ctrl.signal,
+      a=>{ last=a; ai.innerHTML=tag+md(a); },
+      n=>{ ai.innerHTML=tag+'<p><em>The knowledge source is busy — retrying ('+n+'/3)…</em></p>'; }
+    );
     c.history.push({role:'assistant', content:acc, subject:s?s.name:null});
-    ai.innerHTML=(s?'<span class="subtag">'+s.name+'</span>':'')+md(acc);
+    ai.innerHTML=tag+md(acc);
     addCopy(ai, acc);
   }catch(err){
     ai.remove();
     if(err.name==='AbortError'){
-      if(acc){ c.history.push({role:'assistant',content:acc,subject:s?s.name:null}); addMsg('ai',acc,s?s.name:null); }
+      if(last){
+        c.history.push({role:'assistant',content:last,subject:s?s.name:null});
+        const el=addMsg('ai',last,s?s.name:null);
+        feed.scrollTop=Math.max(0, el.offsetTop-8);
+      }
     }else{
       const el=document.createElement('div'); el.className='msg err';
-      el.textContent=err.message+' ';
+      el.textContent=(RETRYABLE(err.message)?'Still overloaded after several tries — wait a minute, then retry. ':err.message+' ');
       const b=document.createElement('button'); b.className='btn'; b.textContent='Retry';
       b.addEventListener('click',()=>{ el.remove(); run(); });
       el.appendChild(b); msgCol.appendChild(el); feed.scrollTop=feed.scrollHeight;
@@ -1087,28 +1136,16 @@ async function runRite(){
   R.busy=true; R.ctrl=new AbortController();
   const prompt=(kind==='pray'?'Compose prayer guidance':'Compose a meditation session')+
     ' for the subject: '+riteTopic()+'.\n\nConversation so far:\n'+convoExcerpt();
-  let acc='';
   try{
-    const res=await callAPI(RITE_SYS[kind], [{role:'user',content:prompt}], R.ctrl.signal);
-    const reader=res.body.getReader(), dec=new TextDecoder(); let buf='';
-    while(true){
-      const {done,value}=await reader.read(); if(done) break;
-      buf+=dec.decode(value,{stream:true});
-      let nl;
-      while((nl=buf.indexOf('\n'))>=0){
-        const line=buf.slice(0,nl).trim(); buf=buf.slice(nl+1);
-        if(!line.startsWith('data:')) continue;
-        const data=line.slice(5).trim();
-        if(!data || data==='[DONE]') continue;
-        let j; try{ j=JSON.parse(data); }catch(e){ continue; }
-        if(j.type==='content_block_delta' && j.delta && j.delta.text){ acc+=j.delta.text; riteCol.innerHTML=md(acc); }
-        if(j.type==='error') throw new Error((j.error&&j.error.message)||'stream error');
-      }
-    }
-    if(!acc) throw new Error('Empty response — try Refresh');
+    const acc=await streamWithRetry(
+      RITE_SYS[kind], [{role:'user',content:prompt}], R.ctrl.signal,
+      a=>{ riteCol.innerHTML=md(a); },
+      n=>{ riteCol.innerHTML='<p style="text-align:center"><em>The knowledge source is busy — retrying ('+n+'/3)…</em></p>'; }
+    );
     R.cache.set(k, md(acc));
   }catch(err){
-    if(err.name!=='AbortError') riteCol.innerHTML='<div class="err">'+esc(err.message)+'</div>';
+    if(err.name!=='AbortError')
+      riteCol.innerHTML='<div class="err">'+esc(RETRYABLE(err.message)?'Still overloaded after several tries — wait a minute, then hit Refresh.':err.message)+'</div>';
   }finally{ R.busy=false; R.ctrl=null; }
 }
 $('#pray-btn').addEventListener('click', ()=>openRite('pray'));
