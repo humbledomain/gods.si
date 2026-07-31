@@ -1,6 +1,6 @@
 # Gods
 
-The spirituality knowledge console — 380+ subjects across gods, religions, myth and mysticism, wired to a Claude-powered knowledge source (the Oracle). Light, high-tech, one screen: subject browser on the left, chat on the right.
+The spirituality knowledge console — 560+ subjects across gods, religions, myth and mysticism, wired to a Claude-powered knowledge source (the Oracle). Light, high-tech, one screen: subject browser on the left, chat on the right.
 
 The Anthropic API is called **only from the backend** (`api/chat.js`); the key never reaches the browser. The site requires a deployed backend to answer — there is no client-side key entry.
 
